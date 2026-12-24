@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Language-Guided Target Following with Semantic Risk Constraints · Dongze Li</title>
-<meta name="description" content="A robot following a person around a corner may need to move away from the person to clear an obstacle.">
-<meta property="og:title" content="Language-Guided Target Following with Semantic Risk Constraints">
+<title>基于视觉语言模型与语义风险约束的具身目标跟踪 · 李东泽</title>
+<meta name="description" content="融合视觉语言模型与语义风险约束，实现自然语言指令驱动的目标跟随与辅助避障。">
+<meta property="og:title" content="基于视觉语言模型与语义风险约束的具身目标跟踪">
 <meta property="og:image" content="media/follow-rgb-clean.jpg">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="layout.css">
@@ -21,11 +21,11 @@
   url.searchParams.delete('lang');
   try{history.replaceState(history.state,'',url.href)}catch{}
  }
- document.documentElement.lang=preference==='zh'?'zh-CN':'en';
+ document.documentElement.lang=preference==='en'?'en':'zh-CN';
 })();
 </script>
 <script defer src="player.js"></script></head>
-<body id="p0"><button id="lang">中文</button><main>
+<body id="p0"><button id="lang">English</button><main>
 <header><h1><span lang="en">Language-Guided Target Following with Semantic Risk Constraints</span><span lang="zh-CN">基于视觉语言模型与<span class="line">语义风险约束的具身目标跟踪</span></span></h1><div class="byline"><span lang="en">Dongze Li</span><span lang="zh-CN">李东泽</span><i>·</i><span lang="en">Northeastern University</span><span lang="zh-CN">东北大学</span></div></header>
 <section id="abstract"><div class="text"><h2><span lang="en">Abstract</span><span lang="zh-CN">项目概述</span></h2><p><span lang="en">A robot following a person around a corner may need to move away from the person to clear an obstacle. We use a vision-language model to predict a short path from the target description and a sequence of RGB images. A local planner then evaluates paths around this reference against a semantic risk map. It accounts for the robot’s footprint, changes in steering and whether the person stays in view.</span><span lang="zh-CN">机器人在转角处跟随行人时，往往需要先偏离目标方向，才能绕开眼前的障碍物。我们用视觉语言模型联合编码目标描述与连续的 RGB 图像，预测短时跟随轨迹。局部规划器在参考轨迹附近采样，结合语义风险图、车身占据范围和转向平滑性选择路径，同时尽量让目标保持在视野内。</span></p></div></section>
 <section class="gray"><div class="wrap"><h2><span lang="en">Real-World Demo</span><span lang="zh-CN">实车跟随演示</span></h2>
